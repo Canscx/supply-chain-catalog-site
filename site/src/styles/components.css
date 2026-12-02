@@ -400,7 +400,7 @@
   font-size: calc(1.0625rem + 2px);
   line-height: 1.35;
   font-weight: 650;
-  letter-spacing: -0.008em;
+  letter-spacing: 0.2em;
   text-wrap: balance;
 }
 .section-note { font-size: 0.75rem; color: var(--ink-faint); }
