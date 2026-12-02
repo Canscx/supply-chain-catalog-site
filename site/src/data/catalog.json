@@ -89,40 +89,6 @@
             "系统维护"
           ],
           "stages": []
-        },
-        {
-          "id": "ce6afabe7b1",
-          "name": "毫米波雷达",
-          "base": "毫米波雷达",
-          "aliases": [],
-          "stages": [
-            "source",
-            "settlement"
-          ]
-        },
-        {
-          "id": "ce8aebee5a4",
-          "name": "设备",
-          "base": "设备",
-          "aliases": [
-            "各类设备",
-            "机械设备"
-          ],
-          "stages": []
-        },
-        {
-          "id": "ce59084e7b1",
-          "name": "各类机床",
-          "base": "各类机床",
-          "aliases": [],
-          "stages": []
-        },
-        {
-          "id": "ce59084e7b1x",
-          "name": "各类模组",
-          "base": "各类模组",
-          "aliases": [],
-          "stages": []
         }
       ]
     },
@@ -370,6 +336,40 @@
           "id": "ce9809ae4bf",
           "name": "通信设备",
           "base": "通信设备",
+          "aliases": [],
+          "stages": []
+        },
+        {
+          "id": "ce6afabe7b1",
+          "name": "毫米波雷达",
+          "base": "毫米波雷达",
+          "aliases": [],
+          "stages": [
+            "source",
+            "settlement"
+          ]
+        },
+        {
+          "id": "ce8aebee5a4",
+          "name": "设备",
+          "base": "设备",
+          "aliases": [
+            "各类设备",
+            "机械设备"
+          ],
+          "stages": []
+        },
+        {
+          "id": "ce59084e7b1",
+          "name": "各类机床",
+          "base": "各类机床",
+          "aliases": [],
+          "stages": []
+        },
+        {
+          "id": "ce59084e7b1x",
+          "name": "各类模组",
+          "base": "各类模组",
           "aliases": [],
           "stages": []
         },
