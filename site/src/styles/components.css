@@ -202,6 +202,31 @@
   .hero { min-height: calc(100svh - var(--nav-h)); }
 }
 .hero .display { line-height: 1.32; }
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(10px, 1.4vw, 16px);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.hero-eyebrow::before {
+  content: "";
+  flex: none;
+  width: clamp(28px, 3.4vw, 42px);
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.hero-eyebrow-en {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
 
 /* 自评入口：标题下的两枚主题色胶囊 */
 .hero-actions {
@@ -1567,9 +1592,10 @@ body:not(.search-off) .scope-cell { scroll-margin-block-start: calc(var(--nav-h)
 
 /* ---------- 15. 动效 ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero .display, .hero-actions {
+  .hero-eyebrow, .hero .display, .hero-actions {
     animation: rise 620ms var(--ease-out-expo) both;
   }
+  .hero-eyebrow { animation-delay: 0ms; }
   .hero .display { animation-delay: 70ms; }
   .hero-actions { animation-delay: 140ms; }
 
