@@ -1,0 +1,65 @@
+/* Shared dot background layer used by the prototype and the homepage hero. */
+.hero--dots {
+  --dot-alpha: 0.21;
+  --dot-rgb: 21 61 47;
+  --dot-size: 1px;
+  --dot-gap: 24px;
+  --dot-repel-radius: 240px;
+  --dot-repel-max: 12px;
+  --dot-mask-x: 60%;
+  --dot-mask-y: 45%;
+}
+
+:root[data-theme="dark"] .hero--dots {
+  --dot-alpha: 0.25;
+  --dot-rgb: 124 207 181;
+}
+
+.background-prototype .hero,
+.hero--dots {
+  isolation: isolate;
+  background: var(--page);
+}
+
+.prototype-dots,
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 65% at var(--dot-mask-x) var(--dot-mask-y),
+    #000 12%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 65% at var(--dot-mask-x) var(--dot-mask-y),
+    #000 12%,
+    transparent 100%
+  );
+}
+
+.background-prototype .hero > :not(.prototype-dots),
+.hero--dots > :not(.hero-dots) {
+  position: relative;
+  z-index: 1;
+}
+
+.background-prototype main,
+.background-prototype .foot,
+.hero--dots .hero-stats-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep the data bar free of dots across desktop and mobile layouts. */
+.hero--dots .hero-stats-wrap {
+  background: var(--page);
+}
+
+@media (max-width: 719px) {
+  .hero--dots { --dot-alpha: 0.16; }
+  :root[data-theme="dark"] .hero--dots { --dot-alpha: 0.19; }
+}

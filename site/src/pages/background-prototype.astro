@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import HeroCatalog from "../components/HeroCatalog.astro";
+import Footer from "../components/Footer.astro";
+import ScopeMap from "../components/ScopeMap.astro";
+import RulerNav from "../components/RulerNav.astro";
+import Thresholds from "../components/Thresholds.astro";
+import CooperationFlow from "../components/CooperationFlow.astro";
+import AboutUs from "../components/AboutUs.astro";
+import ContactUs from "../components/ContactUs.astro";
+import { catalog } from "../data/catalog";
+import { SEARCH_VISIBLE } from "../config";
+import "../styles/background-dots.css";
+import "../styles/background-prototype.css";
+
+const { categories, chains } = catalog.totals;
+const servedBusinesses = 1000;
+const rulerItems = [
+  { id: "hero", label: "总览" },
+  { id: "scope", label: "增量品类明细" },
+  { id: "thresholds", label: "准入门槛" },
+  { id: "flow", label: "合作流程" },
+  { id: "about", label: "关于我们" },
+  { id: "contact", label: "联系我们" },
+];
+---
+
+<Base
+  title="背景点阵原型 · 企业供应链"
+  description="全站点阵背景与鼠标磁力排斥效果预览。"
+  bodyClass="background-prototype"
+>
+  <Nav current="home" />
+  <RulerNav items={rulerItems} belowTools={SEARCH_VISIBLE} />
+
+  <main id="main" data-inline>
+    <section class="hero" id="hero">
+      <canvas class="prototype-dots" data-prototype-dots aria-hidden="true"></canvas>
+      <div class="wrap hero-catalog-layout">
+        <div class="hero-intro">
+          <h1 class="display"><span class="display-line-1">企业陪跑俱乐部，</span><br /><span class="display-line-2"><span class="display-hi"><span data-count-up data-target="100">100</span>+</span>源头供应链</span></h1>
+
+          <div class="hero-actions">
+            <a class="hero-cta" href="https://zjtx.peipaoclub.com/" target="_blank" rel="noopener noreferrer">
+              <span>专精特新自评入口</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="hero-cta" href="https://xjr.peipaoclub.com/" target="_blank" rel="noopener noreferrer">
+              <span>小巨人自评入口</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <HeroCatalog />
+      </div>
+
+      <div class="wrap hero-stats-wrap">
+        <ul class="hero-stats" role="list" aria-label="供应链概况">
+          <li>覆盖 <b><span data-count-up data-target={categories}>{categories}</span></b> 个品类</li>
+          <li><b><span data-count-up data-target={chains}>{chains}</span></b> 条产品链条</li>
+          <li>服务 <b><span data-count-up data-target={servedBusinesses}>{servedBusinesses}</span>+</b> 家企业</li>
+        </ul>
+      </div>
+
+      <a class="hero-hint" href="#scope" data-scroll-hint aria-label="往下滑动，查看增量品类明细">
+        <span>往下滑动</span>
+        <svg class="hero-hint-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M6.5 13.5 12 19l5.5-5.5"/></svg>
+      </a>
+    </section>
+
+    <div class="inline-tools" id="tools">
+      <div class="wrap">
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.2 4.2"/></svg>
+          <label class="sr-only" for="q-inline">搜索产品名称</label>
+          <input id="q-inline" type="search" placeholder="搜索产品名称，如 玉米、锂电池" autocomplete="off" data-search />
+          <button class="field-clear" type="button" data-search-clear aria-label="清空搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ScopeMap />
+    <Thresholds />
+    <CooperationFlow />
+    <AboutUs />
+    <ContactUs />
+  </main>
+
+  <Footer />
+</Base>
+
+<script>
+  import "../scripts/theme";
+  import "../scripts/nav";
+  import "../scripts/inline";
+  import "../scripts/hint";
+  import "../scripts/ruler";
+  import "../scripts/reveal";
+  import "../scripts/copy";
+  import "../scripts/consult";
+  import "../scripts/background-dots";
+</script>

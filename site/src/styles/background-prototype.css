@@ -1,0 +1,25 @@
+.background-prototype {
+  --dot-alpha: 0.21;
+  --dot-rgb: 21 61 47;
+  --dot-size: 1px;
+  --dot-gap: 24px;
+  --dot-repel-radius: 190px;
+  --dot-repel-max: 12px;
+  --dot-mask-x: 60%;
+  --dot-mask-y: 45%;
+}
+
+:root[data-theme="dark"] .background-prototype {
+  --dot-alpha: 0.25;
+  --dot-rgb: 124 207 181;
+}
+
+@media (max-width: 719px) {
+  .background-prototype {
+    --dot-alpha: 0.16;
+  }
+
+  :root[data-theme="dark"] .background-prototype {
+    --dot-alpha: 0.19;
+  }
+}
