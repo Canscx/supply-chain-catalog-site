@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">合印 · 企业供应链</title>
+  <g fill="#9D392D">
+    <path d="M5 6h43v6H12v40h40V25h7v33H5Z"/>
+    <path d="m16 28 13-13h6l14 13-5 4-12-11-12 11Z"/>
+    <path d="M24 28h16v5H24Z"/>
+    <path fill-rule="evenodd" d="M19 35h26v14H19Zm6 4v6h14v-6Z"/>
+  </g>
+</svg>
