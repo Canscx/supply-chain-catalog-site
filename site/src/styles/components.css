@@ -17,6 +17,18 @@
   transition: border-color 200ms var(--ease-out-quart);
 }
 .nav[data-scrolled="true"] { border-bottom-color: var(--line); }
+.nav-progress {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
 @supports not (backdrop-filter: blur(1px)) {
   .nav { background: var(--page); }
 }
@@ -38,6 +50,22 @@
   font-size: 0.9688rem;
   letter-spacing: -0.012em;
   white-space: nowrap;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.12;
+}
+.brand-name { font-size: inherit; font-weight: inherit; letter-spacing: inherit; }
+.brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 .brand-mark {
   width: 22px;
@@ -858,6 +886,7 @@ body.search-off .catalog-search { display: none !important; }
 }
 
 .scope-cell {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
   gap: 9px;
@@ -871,7 +900,22 @@ body.search-off .catalog-search { display: none !important; }
   border-bottom: 1px solid var(--line);
   transition: background-color 160ms var(--ease-out-quart);
 }
+.scope-cell::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-out-quart);
+  pointer-events: none;
+  z-index: 1;
+}
 .scope-cell:hover { background: var(--sunken); }
+.scope-cell:hover::before,
+.scope-cell:focus-visible::before { transform: scaleX(1); }
 .scope-cell { scroll-margin-block-start: calc(var(--nav-h) + 16px); }
 body:not(.search-off) .scope-cell { scroll-margin-block-start: calc(var(--nav-h) + var(--tools-h) + 16px); }
 .scope-cell.scope-cell--highlighted {
